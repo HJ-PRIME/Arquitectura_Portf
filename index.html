@@ -1151,7 +1151,7 @@ async function uploadFile(unit){
   if(!supabaseClient){showNotif('Supabase no disponible',true);return;}
 
   var folder=getFolderPath(unit,currentWeek);
-  var filePath=folder+'/'+Date.now()+'_'+file.name;
+  var filePath=folder+'/'+file.name;
 
   var res=await supabaseClient.storage.from('Archivos').upload(filePath,file);
   if(res.error){
